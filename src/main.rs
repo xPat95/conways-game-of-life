@@ -16,8 +16,53 @@ const GENERATION_TIME: Duration = Duration::from_millis(120);
 const ALIVE_COLOR: Color = Color::new(170, 0, 40, 255);
 const DEAD_COLOR: Color = Color::new(20, 40, 120, 255);
 
+const BARCA_SHIELD: [&str; 32] = [
+    ".........##.......##............",
+    "..#######..###.###..#######.....",
+    ".#.......##...#...#........#....",
+    "..#.....###.....#.#.#.#...#.....",
+    "..#.....###.....#.#.#.#...#.....",
+    "...#....###.....#.#.#.#..#......",
+    "...#.#########..#.#.#.#..#......",
+    "...#.#########..#.#.#.#..#......",
+    "...#.#########..#.#.#.#..#......",
+    "...#....###.....#.#.#.#..#......",
+    "..#.....###.....#.#.#.#...#.....",
+    "..#.....###.....#.#.#.#...#.....",
+    ".##......###.###.###......##....",
+    ".#.......#...#...#.#.......#....",
+    "#........##..#...###........#...",
+    ".#.......#...#...#.#.......#....",
+    ".#.......#...###.###.......#....",
+    ".#.###....###...#......###.#....",
+    ".#.###...###.###.###...###.#....",
+    ".#.###...##.#####.##...###.#....",
+    ".#.###...##.#####.##...###.#....",
+    "..#.##...##.#####.##...##.#.....",
+    "...#.#...###.###.###...#.#......",
+    "....#....####...####....#.......",
+    ".....#...####...####...#........",
+    "......#...............#.........",
+    ".......#####.....#####..........",
+    "............##.##...............",
+    "..............#.................",
+    "................................",
+    "................................",
+    "................................",
+];
+
 fn set_alive(cells: &mut Vec<(usize, usize)>, x: usize, y: usize) {
     cells.push((x, y));
+}
+
+fn add_barca_shield(cells: &mut Vec<(usize, usize)>, origin_x: usize, origin_y: usize) {
+    for (y, row) in BARCA_SHIELD.iter().enumerate() {
+        for (x, value) in row.chars().enumerate() {
+            if value == '#' {
+                set_alive(cells, origin_x + x, origin_y + y);
+            }
+        }
+    }
 }
 
 fn add_block(cells: &mut Vec<(usize, usize)>, origin_x: usize, origin_y: usize) {
@@ -236,6 +281,14 @@ fn add_classic_organisms(cells: &mut Vec<(usize, usize)>) {
     add_lightweight_spaceship(cells, 8, 28);
 }
 
+fn add_initial_composition(cells: &mut Vec<(usize, usize)>) {
+    add_classic_organisms(cells);
+
+    let shield_x = (FRAMEBUFFER_WIDTH as usize - BARCA_SHIELD[0].len()) / 2;
+    let shield_y = (FRAMEBUFFER_HEIGHT as usize - BARCA_SHIELD.len()) / 2;
+    add_barca_shield(cells, shield_x, shield_y);
+}
+
 fn main() {
     let (mut rl, thread) = raylib::init()
         .size(WINDOW_WIDTH, WINDOW_HEIGHT)
@@ -246,7 +299,7 @@ fn main() {
 
     let mut framebuffer = Framebuffer::new(FRAMEBUFFER_WIDTH, FRAMEBUFFER_HEIGHT, DEAD_COLOR);
     let mut cells = Vec::new();
-    add_classic_organisms(&mut cells);
+    add_initial_composition(&mut cells);
     draw_cells(&mut framebuffer, &cells);
 
     let mut texture = rl
