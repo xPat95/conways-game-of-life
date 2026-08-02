@@ -22,7 +22,7 @@ El estado visual se consulta con `Framebuffer::get_color`, usando:
 
 La paleta esta inspirada en los colores del FC Barcelona. El fondo completo del framebuffer representa celulas muertas, por eso se ve azul.
 
-La siguiente generacion se calcula en un `Vec<(usize, usize)>` auxiliar y solo despues se reemplaza la generacion actual, evitando modificar el framebuffer mientras se cuentan vecinos. Las posiciones fuera de los limites se ignoran.
+La siguiente generacion se calcula en un `Vec<(usize, usize)>` auxiliar y solo despues se reemplaza la generacion actual, evitando modificar el framebuffer mientras se cuentan vecinos. Las posiciones fuera de los limites se ignoran. Cada generacion avanza cada `250 ms` para que la evolucion de las formas sea mas facil de observar.
 
 ## Patrones Iniciales
 
@@ -40,8 +40,10 @@ La composicion inicial incluye el escudo del FC Barcelona en el centro y organis
 - Pentadecathlon
 - Glider
 - Lightweight spaceship
+- Middleweight spaceship
+- Flower
 
-El escudo se obtuvo del segundo frame de `image.c`, exportado desde Piskel como una cuadricula de `32x32`. En el codigo Rust se guardo como `BARCA_SHIELD: [&str; 32]`, usando `#` para celulas vivas y `.` para celulas muertas. Los colores originales del archivo C solo se usaron para interpretar el estado inicial, no para pintar el juego.
+Las formas iniciales estan separadas en `src/patterns/`, con un archivo por patron y un `mod.rs` que arma la composicion. Tambien se agregaron organismos extra para aprovechar espacios vacios del framebuffer. El escudo se obtuvo del segundo frame de `image.c`, exportado desde Piskel como una cuadricula de `32x32`. En el codigo Rust se guardo como `BARCA_SHIELD: [&str; 32]`, usando `#` para celulas vivas y `.` para celulas muertas. Los colores originales del archivo C solo se usaron para interpretar el estado inicial, no para pintar el juego.
 
 ## Ejecucion
 
