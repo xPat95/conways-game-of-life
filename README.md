@@ -57,14 +57,6 @@ cargo run --release
 
 ## Evidencia
 
-GIF esperado para agregar posteriormente:
-
-```text
-docs/conways-game-of-life.gif
-```
-
-Cuando el GIF exista, puede insertarse aqui:
-
-```markdown
 ![Funcionamiento del laboratorio](docs/conways-game-of-life.gif)
-```
+
+La evidencia se encuentra en `docs/conways-game-of-life.gif`.
